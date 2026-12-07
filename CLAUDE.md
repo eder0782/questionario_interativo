@@ -43,6 +43,8 @@ Ao renderizar texto vindo do usuário, use o helper `esc()` do `script.js` (esca
 
 A cada mudança visível ao usuário, atualize `versao.js`: incremente `atual` (MAIOR.MENOR.CORREÇÃO) e acrescente a nova entrada **no início** de `historico`, com `versao`, `data`, `titulo` e `itens` escritos para o usuário final.
 
+Atalho: a skill `/nova-versao [maior|menor|correcao] [título]` faz isso a partir do diff. Hooks em `.claude/settings.json`: `node --check` após editar `.js` (e `node --test testes/` ao editar o `parser.js`, se a pasta existir) e um lembrete ao encerrar se arquivos visíveis mudaram sem atualizar o `versao.js`.
+
 ## Fluxo Git
 
 Desenvolvimento na branch `dev`, integrado à `main` por pull request.
