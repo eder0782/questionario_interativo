@@ -43,7 +43,7 @@ Ao renderizar texto vindo do usuário, use o helper `esc()` do `script.js` (esca
 
 A cada mudança visível ao usuário, atualize `versao.js`: incremente `atual` (MAIOR.MENOR.CORREÇÃO) e acrescente a nova entrada **no início** de `historico`, com `versao`, `data`, `titulo` e `itens` escritos para o usuário final.
 
-Atalho: a skill `/nova-versao [maior|menor|correcao] [título]` faz isso a partir do diff. Hooks em `.claude/settings.json`: `node --check` após editar `.js` (e os casos do `/testar-parser` ao editar o `parser.js`) e um lembrete ao encerrar se arquivos visíveis mudaram sem atualizar o `versao.js`.
+Atalho: a skill `/nova-versao [maior|menor|correcao] [título]` faz isso a partir do diff. Para fechar uma parte do roadmap antes do commit, use `/fechar-item [item parte]`: ela confere o diff em relação à `main` e roda só o que se aplica (testes e revisão do parser, coleções × `firestore.rules`, `esc()`, versão, roadmap). Hooks em `.claude/settings.json`: `node --check` após editar `.js` (e os casos do `/testar-parser` ao editar o `parser.js`) e um lembrete ao encerrar se arquivos visíveis mudaram sem atualizar o `versao.js`.
 
 ## Fluxo Git
 
