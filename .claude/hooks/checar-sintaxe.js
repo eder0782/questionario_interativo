@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Hook PostToolUse: depois de editar um .js, confere a sintaxe com
-   `node --check`. Se o arquivo editado for o parser.js e existir a pasta
-   testes/, roda também `node --test testes/`.
+   `node --check`. Se o arquivo editado for o parser.js, roda também os
+   casos da skill /testar-parser (que incluem `node --test testes/`, se existir).
    Saída 2 devolve o erro ao Claude para ele corrigir; saída 0 não faz nada. */
 const { spawnSync } = require('child_process');
 const fs = require('fs');
@@ -23,12 +23,21 @@ process.stdin.on('end', () => {
   }
 
   const raiz = process.env.CLAUDE_PROJECT_DIR || dados.cwd || process.cwd();
-  const pastaTestes = path.join(raiz, 'testes');
-  if (path.basename(arquivo) === 'parser.js' && fs.existsSync(pastaTestes)) {
-    const testes = spawnSync(process.execPath, ['--test', 'testes/'], { cwd: raiz, encoding: 'utf8' });
-    if (testes.status !== 0) {
-      const saida = (testes.stdout + testes.stderr).split('\n').slice(-60).join('\n');
-      process.stderr.write(`Os testes do parser falharam (node --test testes/):\n${saida}`);
+  if (path.basename(arquivo) === 'parser.js') {
+    // Casos da skill /testar-parser (rodar.js também roda testes/, se existir)
+    const script = path.join(raiz, '.claude', 'skills', 'testar-parser', 'rodar.js');
+    const pastaTestes = path.join(raiz, 'testes');
+    let r = null, nome = '';
+    if (fs.existsSync(script)) {
+      r = spawnSync(process.execPath, [script], { cwd: raiz, encoding: 'utf8' });
+      nome = '/testar-parser';
+    } else if (fs.existsSync(pastaTestes)) {
+      r = spawnSync(process.execPath, ['--test', 'testes/'], { cwd: raiz, encoding: 'utf8' });
+      nome = 'node --test testes/';
+    }
+    if (r && r.status !== 0) {
+      const saida = (r.stdout + r.stderr).split('\n').filter(l => !l.startsWith('✓')).slice(-60).join('\n');
+      process.stderr.write(`Os testes do parser falharam (${nome}):\n${saida}`);
       process.exit(2);
     }
   }
