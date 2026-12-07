@@ -46,3 +46,7 @@ A cada mudança visível ao usuário, atualize `versao.js`: incremente `atual` (
 ## Fluxo Git
 
 Desenvolvimento na branch `dev`, integrado à `main` por pull request.
+
+## Roadmap
+
+Melhorias planejadas e o modelo indicado para cada parte estão em `ROADMAP.md`. Ao concluir uma parte, marque-a com `[x]`.
