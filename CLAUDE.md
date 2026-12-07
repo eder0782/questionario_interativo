@@ -45,7 +45,7 @@ A cada mudança visível ao usuário, atualize `versao.js`: incremente `atual` (
 
 ## Fluxo Git
 
-Desenvolvimento na branch `dev`, integrado à `main` por pull request.
+Trabalhe **sempre na branch `dev`**: faça os commits e o push nela (não crie branches `claude/...`). A integração à `main` é feita por pull request `dev` → `main`, só quando o usuário pedir.
 
 ## Roadmap
 
