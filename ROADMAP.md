@@ -2,7 +2,7 @@
 
 Lista de melhorias possíveis, organizada em fases. Cada item é dividido em partes, e cada parte indica **quem deve executá-la** para gastar o mínimo de tokens.
 
-Marque `[x]` quando terminar uma parte.
+Marque `[x]` quando terminar uma parte. Quando **todas** as partes de um item estiverem prontas, remova o item daqui e acrescente uma linha no topo de `ROADMAP-CONCLUIDO.md`.
 
 ---
 
