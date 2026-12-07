@@ -33,7 +33,7 @@ Para trocar de modelo no Claude Code: `/model`.
 
 ### 1.1 Restringir o banco ao seu usuário ("ETAPA 2" das regras)
 Hoje qualquer conta Google pode gravar no seu Firestore.
-- [ ] **A. 👤** Entrar no app, clicar em **UID** e copiar. No console do Firebase → Firestore → Regras: apagar o bloco da ETAPA 1, descomentar a ETAPA 2 com o seu UID e **Publicar**.
+- [x] **A. 👤** Entrar no app, clicar em **UID** e copiar. No console do Firebase → Firestore → Regras: apagar o bloco da ETAPA 1, descomentar a ETAPA 2 com o seu UID e **Publicar**.
 - [ ] **B. 🟢 Haiku** *(opcional, ou faça à mão)* — Atualizar `firestore.rules` no repositório igual ao que foi publicado.
 
 ### 1.2 Ativar o App Check
