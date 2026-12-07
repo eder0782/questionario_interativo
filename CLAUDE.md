@@ -49,4 +49,4 @@ Trabalhe **sempre na branch `dev`**: faça os commits e o push nela (não crie b
 
 ## Roadmap
 
-Melhorias planejadas e o modelo indicado para cada parte estão em `ROADMAP.md`. Ao concluir uma parte, marque-a com `[x]`.
+Melhorias planejadas e o modelo indicado para cada parte estão em `ROADMAP.md`. Ao concluir uma parte, marque-a com `[x]`. Quando todas as partes de um item estiverem prontas, remova o item do `ROADMAP.md` e acrescente uma linha no topo de `ROADMAP-CONCLUIDO.md` (formato indicado no arquivo). Não é preciso ler o `ROADMAP-CONCLUIDO.md`; leia só o item do `ROADMAP.md` pedido na tarefa.
